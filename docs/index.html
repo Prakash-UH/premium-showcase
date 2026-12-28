@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NOIR ATELIER — Premium Web Design Showcase</title>
+<meta name="description" content="Original premium web design showcase demo. Cinematic websites for restaurants, shops and brands.">
+<meta name="theme-color" content="#120d18">
+<style>
+:root{
+  --bg:#120d18;--bg2:#1a1224;--panel:rgba(255,255,255,.055);--line:rgba(231,201,145,.22);
+  --ink:#f7f0e3;--muted:#c9bdd3;--gold:#e7c991;--gold2:#b98a4e;--plum:#5b2a6e;--sage:#a8c3a0;
+  --radius:26px;--header:72px;--shadow:0 30px 80px rgba(0,0,0,.45)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + env(safe-area-inset-top) + 18px)}
+body{
+  font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:
+    radial-gradient(900px 520px at 85% -5%,rgba(91,42,110,.55),transparent 60%),
+    radial-gradient(760px 480px at -10% 28%,rgba(185,138,78,.20),transparent 60%),
+    linear-gradient(180deg,var(--bg),#0d0913 55%,var(--bg));
+  color:var(--ink);overflow-x:hidden;line-height:1.55;
+  -webkit-tap-highlight-color:transparent
+}
+::selection{background:var(--gold);color:#21152b}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
+#progress{position:fixed;inset:0 auto auto 0;height:3px;width:100%;z-index:300;pointer-events:none;
+  background:linear-gradient(90deg,var(--gold),#fff0cf,var(--sage));transform-origin:0 50%;transform:scaleX(0)}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;
+  background:radial-gradient(circle,rgba(231,201,145,.13),transparent 65%);transform:translate(-50%,-50%);transition:opacity .4s}
+@media(pointer:fine){body:hover #glow{opacity:1}}
+header{position:fixed;z-index:200;top:0;left:0;right:0;padding-top:env(safe-area-inset-top);
+  background:linear-gradient(180deg,rgba(18,13,24,.88),rgba(18,13,24,.62));backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.07)}
+.nav{height:var(--header);display:flex;align-items:center;gap:28px}
+.logo{font-weight:900;letter-spacing:.16em;font-size:15px;white-space:nowrap}
+.logo span{color:var(--gold)}
+.logo small{display:block;letter-spacing:.34em;font-size:8px;color:var(--muted);font-weight:700;margin-top:1px}
+.links{display:flex;gap:26px;margin-left:auto;font-size:14px;color:var(--muted)}
+.links a{position:relative;padding:8px 0}
+.links a:after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:var(--gold);transition:right .35s}
+.links a:hover{color:var(--ink)} .links a:hover:after{right:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line);
+  border-radius:999px;padding:13px 22px;font-weight:800;font-size:14px;background:rgba(255,255,255,.04);color:var(--ink);
+  transition:transform .25s,background .25s,border-color .25s;touch-action:manipulation;will-change:transform}
+.btn:hover{border-color:var(--gold);background:rgba(231,201,145,.10)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,#f2dcab,var(--gold) 45%,var(--gold2));color:#24162f;border-color:transparent;
+  box-shadow:0 16px 38px rgba(185,138,78,.28)}
+.btn.small{padding:10px 17px}
+#burger{display:none;margin-left:auto;width:48px;height:48px;border-radius:14px;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);color:var(--ink);font-size:21px}
+main{position:relative;z-index:1}
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;
+  padding:calc(var(--header) + env(safe-area-inset-top) + 54px) 0 76px}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;position:relative;z-index:2}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:999px;
+  padding:8px 14px;color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;background:rgba(231,201,145,.06)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 0 rgba(168,195,160,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(168,195,160,0)}100%{box-shadow:0 0 0 0 rgba(168,195,160,0)}}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:.94;letter-spacing:-.035em;
+  font-size:clamp(54px,8.4vw,118px);margin:24px 0 22px}
+h1 em{font-style:italic;color:transparent;background:linear-gradient(100deg,#fff3d6,var(--gold),#c99a5b);
+  -webkit-background-clip:text;background-clip:text}
+.lead{color:var(--muted);font-size:clamp(16px,2vw,19px);max-width:590px}
+.cta{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px;max-width:590px}
+.stat{border-top:1px solid var(--line);padding-top:14px}
+.stat b{font-family:Georgia,serif;font-size:31px;font-weight:500;color:var(--gold)}
+.stat span{display:block;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.stage{position:relative;min-height:560px;perspective:1200px}
+.depth-word{position:absolute;inset:auto auto 44% -8%;z-index:0;font-family:Georgia,serif;font-style:italic;
+  font-size:clamp(110px,15vw,210px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(231,201,145,.28);
+  transform:translate3d(0,var(--depth-y,0),0);pointer-events:none;user-select:none}
+.ring{position:absolute;width:470px;height:470px;right:2%;top:7%;border-radius:50%;border:1px dashed rgba(231,201,145,.35);
+  animation:spin 42s linear infinite}
+.ring:before{content:"";position:absolute;inset:42px;border-radius:50%;border:1px solid rgba(255,255,255,.08)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.browser{position:absolute;z-index:2;right:0;top:44px;width:min(500px,92%);border-radius:28px;overflow:hidden;
+  background:linear-gradient(160deg,#2b1b3d,#171021);border:1px solid rgba(231,201,145,.35);box-shadow:var(--shadow);
+  transform:translate3d(0,var(--hero-y,0),0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d}
+.browser-bar{display:flex;gap:7px;align-items:center;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08);color:var(--muted);font-size:11px}
+.dot{width:10px;height:10px;border-radius:50%}.dot:nth-child(1){background:#e38b8b}.dot:nth-child(2){background:var(--gold)}.dot:nth-child(3){background:var(--sage)}
+.url{margin-left:8px;background:rgba(255,255,255,.06);border-radius:999px;padding:5px 12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mock{padding:34px}
+.mock small{letter-spacing:.3em;color:var(--gold);font-weight:900;font-size:10px}
+.mock h3{font-family:Georgia,serif;font-weight:500;font-size:52px;line-height:.98;margin:14px 0}
+.mock p{color:var(--muted);font-size:14px;max-width:330px}
+.mock-row{display:flex;gap:10px;margin-top:24px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:12px;font-weight:800}
+.pill.fill{background:var(--gold);color:#24162f;border-color:transparent}
+.mini-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:28px}
+.mini{height:92px;border-radius:18px;border:1px solid rgba(255,255,255,.1);padding:13px;font-size:24px;display:flex;align-items:flex-end}
+.mini:nth-child(1){background:linear-gradient(145deg,#6d2d4f,#2b1838)}
+.mini:nth-child(2){background:linear-gradient(145deg,#315c4d,#17251f)}
+.mini:nth-child(3){background:linear-gradient(145deg,#8a642f,#2d2114)}
+.float-card{position:absolute;z-index:3;border:1px solid var(--line);border-radius:20px;padding:16px 18px;
+  background:rgba(28,19,39,.82);backdrop-filter:blur(14px);box-shadow:var(--shadow);animation:float 5.5s ease-in-out infinite}
+.float-card b{display:block;font-size:15px}.float-card span{color:var(--muted);font-size:12px}
+.fc1{left:0;top:118px}.fc2{right:4%;bottom:52px;animation-delay:-2.4s}
+@keyframes float{50%{transform:translateY(-13px) rotate(-1deg)}}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:rgba(231,201,145,.055);padding:17px 0;position:relative;z-index:2}
+.track{display:flex;width:max-content;gap:44px;animation:marquee 26s linear infinite;font-family:Georgia,serif;font-size:22px;font-style:italic;color:#ead9b8;white-space:nowrap}
+.track span:after{content:" ✦";color:var(--gold);font-style:normal}
+@keyframes marquee{to{transform:translateX(-50%)}}
+section{padding:104px 0;position:relative}
+.sec-head{display:grid;grid-template-columns:1fr .65fr;gap:36px;align-items:end;margin-bottom:44px}
+.kicker{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.28em;text-transform:uppercase}
+h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(40px,5.6vw,72px);line-height:1.02;letter-spacing:-.025em;margin-top:13px}
+h2 em{font-style:italic;color:var(--gold)}
+.sec-head p{color:var(--muted);font-size:16px}
+.word{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
+.word>span{display:inline-block;transform:translateY(115%) rotate(4deg);opacity:0;transition:transform .85s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.inview .word>span{transform:none;opacity:1}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.inview{opacity:1;transform:none}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--muted);border-radius:999px;padding:10px 17px;font-weight:800;transition:.25s}
+.chip:hover,.chip.active{background:var(--gold);color:#24162f;border-color:transparent}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.work{border:1px solid rgba(255,255,255,.09);border-radius:var(--radius);overflow:hidden;background:var(--panel);
+  transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s,opacity .35s;text-align:left;color:var(--ink);padding:0;width:100%}
+.work:hover{transform:translateY(-8px);border-color:rgba(231,201,145,.55)}
+.work.hide{display:none}
+.art{height:245px;position:relative;overflow:hidden;padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+.art:before{content:"";position:absolute;width:290px;height:290px;border-radius:50%;right:-105px;top:-115px;
+  border:1px solid rgba(255,255,255,.28);box-shadow:0 0 0 38px rgba(255,255,255,.045),0 0 0 82px rgba(255,255,255,.03);
+  transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.work:hover .art:before{transform:scale(1.16) rotate(12deg)}
+.art .icon{font-size:45px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.35));transition:transform .5s}
+.work:hover .icon{transform:translateY(-6px) rotate(-5deg) scale(1.08)}
+.art b{font-family:Georgia,serif;font-size:34px;font-weight:500;line-height:1;position:relative;z-index:1}
+.a1{background:linear-gradient(145deg,#772f45,#251326)} .a2{background:linear-gradient(145deg,#28594b,#101d24)}
+.a3{background:linear-gradient(145deg,#74501f,#211610)} .a4{background:linear-gradient(145deg,#46306f,#171126)}
+.a5{background:linear-gradient(145deg,#7a3d24,#25130f)} .a6{background:linear-gradient(145deg,#27556b,#101d2b)}
+.work-body{padding:22px}.work-body small{color:var(--gold);font-weight:900;letter-spacing:.18em;text-transform:uppercase;font-size:10px}
+.work-body h3{font-size:21px;margin:7px 0}.work-body p{color:var(--muted);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}.tags span{font-size:11px;border:1px solid rgba(255,255,255,.12);padding:5px 9px;border-radius:999px;color:var(--muted)}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.service{border:1px solid rgba(255,255,255,.09);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+  border-radius:var(--radius);padding:28px;min-height:285px;transition:transform .35s,border-color .35s}
+.service:hover{transform:translateY(-7px) rotate(-.4deg);border-color:rgba(231,201,145,.5)}
+.service .num{font-family:Georgia,serif;font-style:italic;color:var(--gold);font-size:20px}
+.service .icon{font-size:39px;margin:34px 0 18px}.service h3{font-size:20px;margin-bottom:9px}.service p{color:var(--muted);font-size:14px}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.step{padding:30px;background:rgba(255,255,255,.035);border-right:1px solid rgba(255,255,255,.08)}
+.step:last-child{border-right:0}.step b{font-family:Georgia,serif;font-size:48px;font-weight:500;color:transparent;-webkit-text-stroke:1px var(--gold)}
+.step h3{margin:18px 0 8px}.step p{color:var(--muted);font-size:14px}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.price{border:1px solid rgba(255,255,255,.1);border-radius:30px;padding:32px;background:var(--panel);display:flex;flex-direction:column}
+.price.featured{background:linear-gradient(160deg,rgba(231,201,145,.18),rgba(91,42,110,.22));border-color:rgba(231,201,145,.6);transform:translateY(-12px)}
+.badge{align-self:flex-start;background:var(--gold);color:#24162f;border-radius:999px;padding:6px 11px;font-size:11px;font-weight:900;letter-spacing:.1em}
+.price h3{font-family:Georgia,serif;font-size:31px;font-weight:500;margin:16px 0 4px}
+.amount{font-size:42px;font-weight:900;letter-spacing:-.04em}.amount small{font-size:13px;color:var(--muted);letter-spacing:0}
+.price ul{list-style:none;margin:22px 0 28px;color:var(--muted);display:grid;gap:11px;font-size:14px}
+.price li:before{content:"✓ ";color:var(--sage);font-weight:900}.price .btn{margin-top:auto}
+.quote{max-width:900px;margin:auto;text-align:center}
+.quote blockquote{font-family:Georgia,serif;font-size:clamp(29px,4.4vw,52px);line-height:1.22;font-style:italic}
+.quote cite{display:block;margin-top:24px;color:var(--gold);font-style:normal;font-weight:800}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:26px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.25);padding:0}
+.dots button.active{background:var(--gold);transform:scale(1.35)}
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;border:1px solid var(--line);border-radius:36px;
+  padding:clamp(28px,5vw,58px);background:radial-gradient(600px 360px at 90% 0,rgba(91,42,110,.5),transparent 65%),rgba(255,255,255,.04)}
+.contact p{color:var(--muted);margin-top:16px}.contact-info{margin-top:30px;display:grid;gap:12px;color:var(--muted)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:7px}.field.full{grid-column:1/-1}
+label{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+input,select,textarea{width:100%;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(10,7,15,.55);
+  color:var(--ink);padding:14px 15px;outline:none;transition:border-color .25s,box-shadow .25s}
+textarea{min-height:118px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(231,201,145,.12)}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:42px 0 calc(42px + env(safe-area-inset-bottom));color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;z-index:400;display:none;place-items:center;padding:18px;background:rgba(7,5,11,.76);backdrop-filter:blur(10px)}
+.modal.open{display:grid}
+.modal-card{width:min(620px,100%);max-height:calc(100svh - 36px);overflow:auto;border-radius:30px;border:1px solid var(--line);
+  background:linear-gradient(160deg,#2a1c3c,#150f20);padding:34px;box-shadow:var(--shadow);animation:pop .38s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes pop{from{opacity:0;transform:translateY(26px) scale(.96)}}
+.modal-card h3{font-family:Georgia,serif;font-size:42px;font-weight:500;line-height:1.05;margin:10px 0}
+.modal-card p{color:var(--muted)} .modal-close{float:right;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font-size:20px}
+#toast{position:fixed;z-index:500;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,90px);
+  background:#f3e2b9;color:#24162f;font-weight:900;border-radius:999px;padding:14px 21px;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:.45s cubic-bezier(.2,.9,.3,1.2);max-width:calc(100% - 32px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:980px){
+  .hero-grid,.sec-head,.contact{grid-template-columns:1fr}
+  .stage{min-height:520px}.works{grid-template-columns:repeat(2,1fr)}
+  .services,.process{grid-template-columns:repeat(2,1fr)}
+  .step:nth-child(2){border-right:0}.step:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.08)}
+  .pricing{grid-template-columns:1fr}.price.featured{transform:none}
+}
+@media(max-width:720px){
+  :root{--header:64px}.wrap{width:calc(100% - 32px)}
+  .links{position:fixed;top:calc(var(--header) + env(safe-area-inset-top));left:16px;right:16px;display:none;
+    flex-direction:column;gap:4px;padding:14px;border:1px solid var(--line);border-radius:22px;background:rgba(24,16,34,.97);box-shadow:var(--shadow)}
+  .links.open{display:flex}.links a{padding:13px 12px;border-radius:13px}.links a:hover{background:rgba(255,255,255,.06)}
+  .nav .btn{display:none}#burger{display:block}
+  .hero{padding-top:calc(var(--header) + env(safe-area-inset-top) + 38px)}
+  h1{font-size:clamp(50px,15vw,72px)} .stats{gap:9px}.stat b{font-size:25px}
+  .stage{min-height:500px}.browser{width:100%;top:58px}.mock{padding:26px}.mock h3{font-size:43px}
+  .ring{width:350px;height:350px;right:-70px}.depth-word{left:-4%;bottom:47%}
+  .fc1{left:0;top:8px}.fc2{right:0;bottom:8px}
+  section{padding:76px 0}.works,.services,.process{grid-template-columns:1fr}
+  .step{border-right:0;border-bottom:1px solid rgba(255,255,255,.08)}.step:last-child{border-bottom:0}
+  form{grid-template-columns:1fr}.cta .btn{flex:1}.art{height:225px}
+}
+@media(max-width:380px){.stats{grid-template-columns:1fr 1fr}.mini-cards{grid-template-columns:1fr 1fr 1fr}.mock h3{font-size:38px}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal,.word>span{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div><div id="glow"></div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">NOIR <span>ATELIER</span><small>WEB DESIGN STUDIO</small></a>
+    <nav class="links" id="links" aria-label="Main navigation">
+      <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn primary small magnetic" href="#contact">Start a project ↗</a>
+    <button id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><i></i> Premium websites · Demo showcase</span>
+        <h1>Websites with <em>cinema</em> in every scroll.</h1>
+        <p class="lead">An original sellable demo for restaurants, shops and bold brands — elegant motion, clear ordering journeys and a finish that feels expensive on phone, tablet and desktop.</p>
+        <div class="cta">
+          <a class="btn primary magnetic" href="#work">Explore the work ↓</a>
+          <a class="btn magnetic" href="#pricing">See packages</a>
+        </div>
+        <div class="stats" aria-label="Showcase statistics">
+          <div class="stat"><b><span data-count="48">0</span>+</b><span>Concept screens</span></div>
+          <div class="stat"><b><span data-count="12">0</span></b><span>Industry styles</span></div>
+          <div class="stat"><b><span data-count="100">0</span>%</b><span>Responsive</span></div>
+        </div>
+      </div>
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="depth-word" id="depthWord">Noir</div><div class="ring"></div>
+        <div class="browser" id="browserCard">
+          <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">yourbrand.example</span></div>
+          <div class="mock">
+            <small>RESTAURANT · EST. 2026</small>
+            <h3>Taste,<br><em style="color:var(--gold)">beautifully</em><br>staged.</h3>
+            <p>Menu, table booking, takeaway and delivery in one calm, premium flow.</p>
+            <div class="mock-row"><span class="pill fill">Order now</span><span class="pill">Book a table</span></div>
+            <div class="mini-cards"><div class="mini">🍽️</div><div class="mini">🛍️</div><div class="mini">✨</div></div>
+          </div>
+        </div>
+        <div class="float-card fc1"><b>⚡ Smooth motion</b><span>Transform-only animation</span></div>
+        <div class="float-card fc2"><b>📱 App-like PWA</b><span>Installable on home screen</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="track">
+    <span>Restaurants</span><span>Local shops</span><span>Portfolios</span><span>Salons</span><span>Cafés</span><span>Boutiques</span><span>Clinics</span><span>Studios</span>
+  </div></div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="kicker">Selected concepts</div><h2 class="split">Work that makes people <em>stop scrolling.</em></h2></div>
+        <p>Tap any concept to preview the pitch. Every card is an original demo direction that can be customised with a client’s name, menu, products, colours and contact details.</p>
+      </div>
+      <div class="filters reveal" role="group" aria-label="Filter concepts">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="food">Food</button>
+        <button class="chip" data-filter="shop">Shops</button>
+        <button class="chip" data-filter="brand">Brands</button>
+      </div>
+      <div class="works" id="works"></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="kicker">What you can sell</div><h2 class="split">One demo. <em>Many businesses.</em></h2></div>
+        <p>Show the live demo, collect the client’s details, then customise the same polished foundation into their own website and installable app.</p>
+      </div>
+      <div class="services">
+        <article class="service reveal"><div class="num">01</div><div class="icon">🍜</div><h3>Restaurant ordering</h3><p>Menu book, pack-your-box, dine-in, takeaway, delivery, coupons and table booking.</p></article>
+        <article class="service reveal"><div class="num">02</div><div class="icon">🛒</div><h3>Local shop store</h3><p>Products, search, cart, checkout, offers, order tracking and an owner dashboard.</p></article>
+        <article class="service reveal"><div class="num">03</div><div class="icon">🎨</div><h3>Brand portfolio</h3><p>Cinematic hero, project stories, services, testimonials and enquiry flow.</p></article>
+        <article class="service reveal"><div class="num">04</div><div class="icon">📲</div><h3>PWA app finish</h3><p>Home-screen install, offline shell, safe-area layout and thumb-friendly navigation.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="kicker">Simple process</div><h2 class="split">From demo to <em>client-ready.</em></h2></div>
+        <p>A clear four-step route you can explain in one minute while showing the demo on your phone.</p>
+      </div>
+      <div class="process reveal">
+        <div class="step"><b>01</b><h3>Show</h3><p>Open the live link and let the owner tap through the real flow.</p></div>
+        <div class="step"><b>02</b><h3>Collect</h3><p>Name, logo, menu or products, prices, phone, address and photos.</p></div>
+        <div class="step"><b>03</b><h3>Customise</h3><p>Colours, content, payment details and admin access for their business.</p></div>
+        <div class="step"><b>04</b><h3>Launch</h3><p>Publish their link, install it on their phone and train them once.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="kicker">Demo packages</div><h2 class="split">Premium look. <em>Local-business price.</em></h2></div>
+        <p>Suggested starting packages for the demo pitch. Final pricing can change with pages, products, payment setup and support.</p>
+      </div>
+      <div class="pricing">
+        <article class="price reveal"><h3>Launch</h3><div class="amount">₹8,999 <small>starting</small></div>
+          <ul><li>One-page premium website</li><li>Menu or product showcase</li><li>WhatsApp enquiry button</li><li>Mobile-first responsive design</li></ul>
+          <button class="btn choose" data-plan="Launch">Choose Launch</button></article>
+        <article class="price featured reveal"><span class="badge">MOST SELLABLE</span><h3>Store / Restaurant</h3><div class="amount">₹14,999 <small>starting</small></div>
+          <ul><li>Ordering or shopping flow</li><li>Cart, coupons and checkout demo</li><li>Admin dashboard</li><li>Installable PWA app</li></ul>
+          <button class="btn primary choose" data-plan="Store / Restaurant">Choose Store</button></article>
+        <article class="price reveal"><h3>Signature</h3><div class="amount">₹24,999 <small>starting</small></div>
+          <ul><li>Custom cinematic sections</li><li>Advanced animations</li><li>Booking and enquiry system</li><li>Launch support session</li></ul>
+          <button class="btn choose" data-plan="Signature">Choose Signature</button></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap quote reveal">
+      <div class="kicker">Client feeling</div>
+      <blockquote id="quoteText">“It doesn’t look like a template. It feels like our brand finally grew up.”</blockquote>
+      <cite id="quoteBy">— Demo restaurant owner</cite>
+      <div class="dots" id="dots" aria-label="Testimonial selector"></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact reveal">
+      <div>
+        <div class="kicker">Start a project</div>
+        <h2 class="split">Let’s make their phone <em>feel premium.</em></h2>
+        <p>This form is a front-end demo. Connect it to email, WhatsApp or a CRM when selling the customised version.</p>
+        <div class="contact-info"><span>✉️ hello@example.com</span><span>📍 Coimbatore · Chennai · Bengaluru</span><span>🕘 Demo enquiries, 9 AM–8 PM</span></div>
+      </div>
+      <form id="leadForm" novalidate>
+        <div class="field"><label for="name">Your name</label><input id="name" required autocomplete="name" placeholder="Full name"></div>
+        <div class="field"><label for="phone">Phone / WhatsApp</label><input id="phone" required inputmode="tel" autocomplete="tel" placeholder="+91 ..."></div>
+        <div class="field"><label for="type">Business type</label>
+          <select id="type"><option>Restaurant / café</option><option>Local shop</option><option>Salon / clinic</option><option>Portfolio / brand</option><option>Other</option></select></div>
+        <div class="field"><label for="plan">Package</label>
+          <select id="plan"><option>Launch</option><option selected>Store / Restaurant</option><option>Signature</option></select></div>
+        <div class="field full"><label for="msg">What do you need?</label><textarea id="msg" placeholder="Shop name, city, menu/products, and anything special..."></textarea></div>
+        <button class="btn primary magnetic" type="submit">Send demo enquiry ↗</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap foot">
+  <span><b style="color:var(--ink)">NOIR ATELIER</b> · Original premium showcase demo</span>
+  <span>Demo only · No real orders or payments</span><a href="#top">Back to top ↑</a>
+</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" aria-label="Close preview">×</button>
+    <div class="kicker" id="modalKicker">Concept</div>
+    <h3 id="modalTitle">Preview</h3><p id="modalText"></p>
+    <div class="tags" id="modalTags"></div>
+    <div class="cta"><a class="btn primary" href="#contact" id="modalCta">Customise this concept</a></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer=matchMedia("(pointer:fine)").matches;
+
+/* Duplicate marquee for a seamless loop */
+$("#track").innerHTML += $("#track").innerHTML;
+
+/* Mobile menu */
+const burger=$("#burger"), links=$("#links");
+burger.addEventListener("click",()=>{
+  const open=links.classList.toggle("open");
+  burger.textContent=open?"×":"☰"; burger.setAttribute("aria-expanded",String(open));
+});
+$$("#links a").forEach(a=>a.addEventListener("click",()=>{
+  links.classList.remove("open"); burger.textContent="☰"; burger.setAttribute("aria-expanded","false");
+}));
+
+/* Word-rise headings */
+$$(".split").forEach(h=>{
+  const label=h.textContent.trim(); h.setAttribute("aria-label",label);
+  const walk=node=>{
+    [...node.childNodes].forEach(child=>{
+      if(child.nodeType===3){
+        const frag=document.createDocumentFragment();
+        child.textContent.split(/(\s+)/).forEach(part=>{
+          if(!part) return;
+          if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(" "));return;}
+          const outer=document.createElement("span"); outer.className="word"; outer.setAttribute("aria-hidden","true");
+          const inner=document.createElement("span"); inner.textContent=part; outer.appendChild(inner); frag.appendChild(outer);
+        });
+        child.replaceWith(frag);
+      }else if(child.nodeType===1){walk(child);}
+    });
+  };
+  walk(h);
+  $$(".word>span",h).forEach((w,i)=>w.style.transitionDelay=(i*65)+"ms");
+});
+
+/* Reveal on scroll */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("inview");io.unobserve(e.target);}});
+},{threshold:.14});
+$$(".reveal,.split").forEach(el=>io.observe(el));
+
+/* Counters */
+const counterIO=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return; counterIO.unobserve(e.target);
+    const end=+e.target.dataset.count, start=performance.now(), dur=reduced?1:1300;
+    const tick=now=>{
+      const p=Math.min(1,(now-start)/dur), ease=1-Math.pow(1-p,3);
+      e.target.textContent=Math.round(end*ease);
+      if(p<1)requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+},{threshold:.6});
+$$("[data-count]").forEach(el=>counterIO.observe(el));
+
+/* Scroll progress + hero parallax (transform only, rAF throttled) */
+let ticking=false;
+function onScroll(){
+  if(ticking)return; ticking=true;
+  requestAnimationFrame(()=>{
+    const y=scrollY, max=document.documentElement.scrollHeight-innerHeight;
+    $("#progress").style.transform=`scaleX(${max?y/max:0})`;
+    if(!reduced && y<innerHeight*1.2){
+      document.documentElement.style.setProperty("--hero-y",(-y*.055)+"px");
+      document.documentElement.style.setProperty("--depth-y",(y*.09)+"px");
+    }
+    ticking=false;
+  });
+}
+addEventListener("scroll",onScroll,{passive:true}); onScroll();
+
+/* Desktop tilt, magnetic buttons and cursor glow */
+if(finePointer && !reduced){
+  const stage=$("#stage"), card=$("#browserCard"), glow=$("#glow");
+  stage.addEventListener("pointermove",e=>{
+    const r=stage.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    card.style.setProperty("--ry",(x*9)+"deg"); card.style.setProperty("--rx",(-y*7)+"deg");
+  });
+  stage.addEventListener("pointerleave",()=>{card.style.setProperty("--ry","0deg");card.style.setProperty("--rx","0deg");});
+  addEventListener("pointermove",e=>{glow.style.left=e.clientX+"px";glow.style.top=e.clientY+"px";},{passive:true});
+  $$(".magnetic").forEach(btn=>{
+    btn.addEventListener("pointermove",e=>{
+      const r=btn.getBoundingClientRect();
+      btn.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.16}px,${(e.clientY-r.top-r.height/2)*.22}px)`;
+    });
+    btn.addEventListener("pointerleave",()=>btn.style.transform="");
+  });
+}
+
+/* Work concepts */
+const concepts=[
+ {cat:"food",icon:"🍗",cls:"a1",name:"Ember Table",type:"Restaurant PWA",desc:"Pack-your-box ordering, menu book, table booking and delivery in a dark, appetising flow.",tags:["Ordering","Booking","PWA"]},
+ {cat:"shop",icon:"🧺",cls:"a2",name:"Corner Basket",type:"Local shop store",desc:"Fresh daily products, smart cart, coupons, live order status and owner dashboard.",tags:["E-commerce","Cart","Admin"]},
+ {cat:"brand",icon:"◆",cls:"a3",name:"Maison Lumière",type:"Luxury brand site",desc:"Editorial typography, slow reveals and product storytelling for a premium label.",tags:["Branding","Story","Gallery"]},
+ {cat:"food",icon:"☕",cls:"a4",name:"Velvet Roast",type:"Café experience",desc:"Menu, loyalty offers, table QR ordering and a warm cinematic café mood.",tags:["Café","QR menu","Offers"]},
+ {cat:"shop",icon:"👟",cls:"a5",name:"Stride District",type:"Fashion store",desc:"Bold product drops, size picker, wishlist and a fast checkout journey.",tags:["Fashion","Wishlist","Checkout"]},
+ {cat:"brand",icon:"✦",cls:"a6",name:"Studio North",type:"Portfolio showcase",desc:"Case-study cards, process timeline and enquiry flow for a creative studio.",tags:["Portfolio","Leads","Motion"]}
+];
+const works=$("#works");
+works.innerHTML=concepts.map((c,i)=>`
+ <button class="work reveal" data-cat="${c.cat}" data-i="${i}" aria-label="Preview ${c.name}">
+   <span class="art ${c.cls}"><span class="icon">${c.icon}</span><b>${c.name}</b></span>
+   <span class="work-body" style="display:block"><small>${c.type}</small><h3>${c.name}</h3><p>${c.desc}</p>
+   <span class="tags">${c.tags.map(t=>`<span>${t}</span>`).join("")}</span></span>
+ </button>`).join("");
+$$(".work",works).forEach(el=>io.observe(el));
+
+$$(".chip").forEach(chip=>chip.addEventListener("click",()=>{
+  $$(".chip").forEach(c=>c.classList.remove("active")); chip.classList.add("active");
+  const f=chip.dataset.filter;
+  $$(".work",works).forEach(card=>{
+    const show=f==="all"||card.dataset.cat===f;
+    card.classList.toggle("hide",!show);
+    if(show){card.classList.remove("inview");requestAnimationFrame(()=>card.classList.add("inview"));}
+  });
+}));
+
+/* Concept modal */
+const modal=$("#modal");
+function openModal(c){
+  $("#modalKicker").textContent=c.type; $("#modalTitle").textContent=c.name; $("#modalText").textContent=c.desc;
+  $("#modalTags").innerHTML=c.tags.map(t=>`<span>${t}</span>`).join("");
+  modal.classList.add("open"); document.body.style.overflow="hidden"; $("#modalClose").focus();
+}
+function closeModal(){modal.classList.remove("open");document.body.style.overflow="";}
+works.addEventListener("click",e=>{
+  const card=e.target.closest(".work"); if(card)openModal(concepts[+card.dataset.i]);
+});
+$("#modalClose").addEventListener("click",closeModal);
+$("#modalCta").addEventListener("click",closeModal);
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+
+/* Testimonials */
+const quotes=[
+ ["“It doesn’t look like a template. It feels like our brand finally grew up.”","— Demo restaurant owner"],
+ ["“Customers understood ordering without anyone explaining it. That is the design.”","— Demo local-shop owner"],
+ ["“The motion is rich, but the page still feels calm and fast on my phone.”","— Demo studio client"]
+];
+let qi=0, quoteTimer;
+const dots=$("#dots");
+dots.innerHTML=quotes.map((_,i)=>`<button aria-label="Show testimonial ${i+1}"></button>`).join("");
+function showQuote(i){
+  qi=i; $("#quoteText").textContent=quotes[i][0]; $("#quoteBy").textContent=quotes[i][1];
+  $$("button",dots).forEach((d,j)=>d.classList.toggle("active",j===i));
+}
+function rotateQuote(){clearInterval(quoteTimer);quoteTimer=setInterval(()=>showQuote((qi+1)%quotes.length),5200);}
+$$("button",dots).forEach((d,i)=>d.addEventListener("click",()=>{showQuote(i);rotateQuote();}));
+showQuote(0); if(!reduced)rotateQuote();
+
+/* Pricing + demo lead form */
+let toastTimer;
+function toast(msg){
+  const t=$("#toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),3600);
+}
+$$(".choose").forEach(btn=>btn.addEventListener("click",()=>{
+  $("#plan").value=btn.dataset.plan;
+  document.getElementById("contact").scrollIntoView({behavior:reduced?"auto":"smooth"});
+  toast(btn.dataset.plan+" package selected");
+}));
+$("#leadForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("#name").value.trim(), phone=$("#phone").value.trim();
+  if(!name||phone.replace(/\D/g,"").length<10){toast("Name and a valid phone number please");return;}
+  const leads=JSON.parse(localStorage.getItem("noir-demo-leads")||"[]");
+  leads.unshift({name,phone,type:$("#type").value,plan:$("#plan").value,msg:$("#msg").value.trim(),at:new Date().toISOString()});
+  localStorage.setItem("noir-demo-leads",JSON.stringify(leads.slice(0,30)));
+  e.target.reset(); $("#plan").value="Store / Restaurant";
+  toast("Demo enquiry saved on this device ✓");
+});
+</script>
+</body>
+</html>
